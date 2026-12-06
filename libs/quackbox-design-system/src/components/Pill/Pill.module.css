@@ -1,0 +1,47 @@
+
+.pill {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: var(--border-stroke-sm) solid var(--color-blue);
+    border-radius: var(--border-radius);
+    padding: 0.5vh 1vw;
+    font-family: var(--font-family);
+    width: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &.primary {
+        background-color: var(--color-blue);
+    }
+
+    &.secondary {
+        background-color: var(--color-white);
+    }
+
+    &.tertiary {
+        background-color: unset;
+    }
+
+    &.text {
+        background-color: unset;
+        border: none;
+    }
+
+    &.small {
+        font-size: var(--font-size-sm);
+    }
+
+    &.medium {
+        font-size: var(--font-size-md);
+    }
+
+    &.large {
+        font-size: var(--font-size-lg);
+    }
+
+    &.xlarge {
+        font-size: var(--font-size-xl);
+    }
+}

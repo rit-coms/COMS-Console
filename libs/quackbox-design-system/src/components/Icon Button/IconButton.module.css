@@ -1,0 +1,9 @@
+
+@import url("../Button/Button.module.css");
+
+.iconButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--font-size-md);
+}
