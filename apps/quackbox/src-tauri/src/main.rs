@@ -8,7 +8,6 @@ use game_dev_api::handlers::GameStateShared;
 use game_dev_api::setup_game_dev_api;
 use quackbox_backend::db::create_guest_user;
 use tauri::Manager;
-use tauri_plugin_autostart::{MacosLauncher, ManagerExt};
 use tokio::sync::watch;
 use tokio::sync::Mutex;
 use tokio::sync::Notify;
@@ -28,12 +27,6 @@ const DB_PATH: &str = "postgresql://postgres:password@localhost:5432/quackbox-db
 
 fn main() {
     tauri::Builder::default()
-        .plugin(tauri_plugin_autostart::Builder::new().build())
-        .plugin(tauri_plugin_process::init())
-        .plugin(tauri_plugin_autostart::init(
-            MacosLauncher::LaunchAgent,
-            Some(vec![""]),
-        ))
         .setup(|app| {
             let db_path = DB_PATH.to_string();
             app.manage(Mutex::new(AppState::new(db_path.clone())));
@@ -82,11 +75,6 @@ fn main() {
                 .await;
                 check_all_games(app_data_dir, &db_path).await;
             });
-
-            if cfg!(feature = "autostart") {
-                // Only enable autolaunch on raspberry pi
-                app.autolaunch().enable()?;
-            }
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
