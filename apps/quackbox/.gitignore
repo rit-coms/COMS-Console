@@ -1,0 +1,11 @@
+dist
+node_modules
+*pycache*
+.vscode/launch.json
+src/data
+.DS_Store
+games
+.idea/
+pnpm-lock.yaml
+.env
+src-tauri/gen/
