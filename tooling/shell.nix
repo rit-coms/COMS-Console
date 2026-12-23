@@ -26,7 +26,7 @@
         librsvg
         libsoup_3
         pango
-        webkitgtk_4_1
+        #webkitgtk_4_1
         openssl
       ];
       env.RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
